@@ -47,6 +47,40 @@ A program indításkor jelzi, ha új verzió jelent meg (Súgó → Frissítése
 
 ![Osztálydiagram világos témában](docs/kepek/osztaly-vilagos.png)
 
+## Összehasonlítás: Modelio 5.4 és Q-VIK UML
+
+Ugyanaz az öt diagram a két programban. A képre kattintva teljes méretben látható.
+
+### Osztálydiagram
+
+| Modelio 5.4 | Q-VIK UML |
+|---|---|
+| [![Osztálydiagram Modelióban](docs/osszehasonlitas/osztaly-modelio.png)](docs/osszehasonlitas/osztaly-modelio.png) | [![Osztálydiagram Q-VIK UML-ben](docs/osszehasonlitas/osztaly-qvik.png)](docs/osszehasonlitas/osztaly-qvik.png) |
+
+### Használati eset diagram
+
+| Modelio 5.4 | Q-VIK UML |
+|---|---|
+| [![Használati eset diagram Modelióban](docs/osszehasonlitas/hasznalati-eset-modelio.png)](docs/osszehasonlitas/hasznalati-eset-modelio.png) | [![Használati eset diagram Q-VIK UML-ben](docs/osszehasonlitas/hasznalati-eset-qvik.png)](docs/osszehasonlitas/hasznalati-eset-qvik.png) |
+
+### Állapotgép diagram
+
+| Modelio 5.4 | Q-VIK UML |
+|---|---|
+| [![Állapotgép diagram Modelióban](docs/osszehasonlitas/allapotgep-modelio.png)](docs/osszehasonlitas/allapotgep-modelio.png) | [![Állapotgép diagram Q-VIK UML-ben](docs/osszehasonlitas/allapotgep-qvik.png)](docs/osszehasonlitas/allapotgep-qvik.png) |
+
+### Aktivitásdiagram
+
+| Modelio 5.4 | Q-VIK UML |
+|---|---|
+| [![Aktivitásdiagram Modelióban](docs/osszehasonlitas/aktivitas-modelio.png)](docs/osszehasonlitas/aktivitas-modelio.png) | [![Aktivitásdiagram Q-VIK UML-ben](docs/osszehasonlitas/aktivitas-qvik.png)](docs/osszehasonlitas/aktivitas-qvik.png) |
+
+### Szekvenciadiagram
+
+| Modelio 5.4 | Q-VIK UML |
+|---|---|
+| [![Szekvenciadiagram Modelióban](docs/osszehasonlitas/szekvencia-modelio.png)](docs/osszehasonlitas/szekvencia-modelio.png) | [![Szekvenciadiagram Q-VIK UML-ben](docs/osszehasonlitas/szekvencia-qvik.png)](docs/osszehasonlitas/szekvencia-qvik.png) |
+
 ## Hibát találtál?
 
 Írd meg egy [hibajegyben](https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/issues): mit csináltál, mit vártál, mi történt,
