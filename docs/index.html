@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-VIK UML – letöltés</title>
+<meta name="description" content="UML szerkesztő Windowsra és Linuxra, öt diagramtípussal.">
+<link rel="icon" href="kepek/logo.png">
+<style>
+:root{--bg:#0f141f;--card:#171e2d;--line:#28324a;--text:#e6eaf2;--muted:#9aa5bd;--accent:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:48px 20px}
+header{text-align:center}
+h1{font-size:2.4rem;margin:8px 0 0}
+h2{margin:56px 0 16px}
+p.lead{color:var(--muted);font-size:1.15rem;margin:4px 0 24px}
+a{color:var(--accent)}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:block;min-width:240px;padding:14px 22px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}
+.btn b{display:block}
+.btn span{color:var(--muted);font-size:.85rem}
+.btn:hover,.btn.mine{border-color:var(--accent)}
+.btn.mine{background:var(--accent);color:#06211d}
+.btn.mine span{color:#06211d}
+img.shot{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+figure{margin:0}
+figcaption{color:var(--muted);text-align:center;font-size:.9rem;margin-top:6px}
+footer{margin-top:56px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="kepek/logo.png" alt="Q-VIK UML logó" width="128" height="128">
+  <h1>Q-VIK UML</h1>
+  <p class="lead">UML szerkesztő Windowsra és Linuxra a Szoftvertechnológia és -technikák tárgy öt diagramtípusához.</p>
+  <div class="buttons">
+    <a class="btn" id="win" href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest"><b>Windows telepítő</b><span>setup.exe</span></a>
+    <a class="btn" id="deb" href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest"><b>Linux (Debian, Ubuntu, Mint)</b><span>.deb csomag</span></a>
+  </div>
+  <p id="version" class="lead" style="font-size:.9rem;margin-top:16px"><a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest">Minden letöltés (hordozható változatok is)</a></p>
+</header>
+
+<h2>Öt diagramtípus egy modellben</h2>
+<img class="shot" src="kepek/osztaly.png" alt="Osztálydiagram">
+<div class="grid" style="margin-top:20px">
+  <figure><img class="shot" src="kepek/hasznalati-eset.png" alt="Használati eset diagram" loading="lazy"><figcaption>Használati eset diagram</figcaption></figure>
+  <figure><img class="shot" src="kepek/allapotgep.png" alt="Állapotgép diagram" loading="lazy"><figcaption>Állapotgép diagram</figcaption></figure>
+  <figure><img class="shot" src="kepek/aktivitas.png" alt="Aktivitásdiagram" loading="lazy"><figcaption>Aktivitásdiagram</figcaption></figure>
+  <figure><img class="shot" src="kepek/szekvencia.png" alt="Szekvenciadiagram" loading="lazy"><figcaption>Szekvenciadiagram</figcaption></figure>
+</div>
+
+<h2>Mit tud?</h2>
+<ul>
+  <li>UML-szabályok ellenőrzése rajzolás közben és a teljes modellre, a hibák mellett a súgó vonatkozó része.</li>
+  <li>Igazítás, elosztás, derékszögű vonalak, automatikus elrendezés.</li>
+  <li>Modellböngésző kereséssel, diagramfülek, minitérkép.</li>
+  <li>Világos, sötét és papír téma.</li>
+  <li>Automatikus mentés és helyreállítás.</li>
+  <li>Export SVG, PNG, Modelio XMI és Mermaid formátumba; XMI és Mermaid import.</li>
+  <li>Beépített súgó magyarul és angolul (F1), és egy kuvik, aki tippeket ad.</li>
+</ul>
+<img class="shot" src="kepek/osztaly-vilagos.png" alt="Osztálydiagram világos témában" loading="lazy">
+
+<h2>Telepítés</h2>
+<ul>
+  <li><b>Windows:</b> futtasd a telepítőt. „Ismeretlen kiadó” figyelmeztetésnél: További információ → Futtatás mindenképpen.</li>
+  <li><b>Debian, Ubuntu, Mint:</b> <code>sudo apt install ./qvik-uml_…_amd64.deb</code></li>
+  <li><b>Más Linux:</b> csomagold ki a <code>.tar.gz</code> fájlt, és indítsd a <code>./QVikUml</code> programot.</li>
+</ul>
+<p>.NET-et nem kell külön telepíteni. A program indításkor jelzi, ha új verzió jelent meg.</p>
+
+<footer><a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/issues">Hibajelentés</a> · <a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases">Korábbi verziók</a></footer>
+</main>
+<script>
+// A gombok közvetlenül a legfrissebb csomagra mutatnak; ha ez nem kérhető le, a kiadási oldalra.
+(function () {
+  var os = /Windows/.test(navigator.userAgent) ? "win" : /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "deb" : null;
+  if (os) document.getElementById(os).classList.add("mine");
+  fetch("https://api.github.com/repos/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (release) {
+      [["win", /-setup\.exe$/], ["deb", /\.deb$/]].forEach(function (p) {
+        var asset = release.assets.find(function (a) { return p[1].test(a.name); });
+        if (!asset) return;
+        var button = document.getElementById(p[0]);
+        button.href = asset.browser_download_url;
+        button.querySelector("span").textContent = release.tag_name + " · " + Math.round(asset.size / 1048576) + " MB";
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
