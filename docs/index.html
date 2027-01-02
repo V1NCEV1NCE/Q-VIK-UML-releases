@@ -3,119 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c1220">
 <title>Q-VIK UML – letöltés</title>
 <meta name="description" content="UML szerkesztő Windowsra és Linuxra, öt diagramtípussal.">
+<meta property="og:title" content="Q-VIK UML">
+<meta property="og:description" content="UML szerkesztő Windowsra és Linuxra, öt diagramtípussal.">
+<meta property="og:image" content="https://v1ncev1nce.github.io/Q-VIK-UML-releases/kepek/osztaly.png">
 <link rel="icon" href="kepek/logo.png">
+<link rel="preload" href="fontok/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#0f141f;--card:#171e2d;--line:#28324a;--text:#e6eaf2;--muted:#9aa5bd;--accent:#2dd4bf}
+@font-face{font-family:Bricolage;src:url(fontok/bricolage-latin.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Bricolage;src:url(fontok/bricolage-latin-ext.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;src:url(fontok/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Figtree;src:url(fontok/figtree-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+:root{
+  --night:#0c1220;--panel:#141c2e;--line:#27334d;--text:#e9edf6;--soft:#a9b4cc;
+  --teal:#2dd4bf;--teal-ink:#04231f;--amber:#f5b52e;--cream:#f5eedc;--ink:#1c2233;--ink-soft:#4b5168;--cream-line:#d9ceb0;
+  --display:Bricolage,ui-sans-serif,sans-serif;
+  --pad:clamp(20px,5vw,48px);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:48px 20px}
-header{text-align:center}
-h1{font-size:2.4rem;margin:8px 0 0}
-h2{margin:56px 0 16px}
-p.lead{color:var(--muted);font-size:1.15rem;margin:4px 0 24px}
-a{color:var(--accent)}
-.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:block;min-width:240px;padding:14px 22px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}
-.btn b{display:block}
-.btn span{color:var(--muted);font-size:.85rem}
-.btn:hover,.btn.mine{border-color:var(--accent)}
-.btn.mine{background:var(--accent);color:#06211d}
-.btn.mine span{color:#06211d}
-img.shot{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-figure{margin:0}
-figcaption{color:var(--muted);text-align:center;font-size:.9rem;margin-top:6px}
-footer{margin-top:56px;color:var(--muted);font-size:.9rem;text-align:center}
+html{scroll-behavior:smooth;scrollbar-color:var(--line) var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.65 Figtree,ui-sans-serif,sans-serif}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+h1,h2{font-family:var(--display);letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.5rem,6.4vw,5rem);line-height:1.02;font-weight:800}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;font-weight:750}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
+
+/* fejléc */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:750 1.25rem var(--display);color:var(--text);text-decoration:none}
+.top nav{display:flex;gap:24px;flex-wrap:wrap}
+.top nav a{color:var(--soft);text-decoration:none;font-size:.95rem}
+.top nav a:hover{color:var(--text)}
+
+/* nyitó rész: a vászon rácsa a programból */
+.hero{background-color:var(--night);background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px;padding-bottom:96px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding-top:clamp(28px,6vw,72px)}
+.intro h1{max-width:15ch}
+.lead{color:var(--soft);font-size:1.2rem;max-width:52ch;margin-top:20px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:flex;align-items:center;gap:14px;min-width:270px;padding:14px 22px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--teal);text-decoration:none}
+.btn:active{transform:translateY(0)}
+.btn svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn b{display:block;font-weight:700;line-height:1.3}
+.btn span{display:block;font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums;line-height:1.4}
+.btn.mine{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.btn.mine span{color:var(--teal-ink)}
+.all{margin-top:14px;font-size:.95rem}
+.owl{width:clamp(170px,24vw,300px);margin-bottom:-58px;position:relative;z-index:2;filter:drop-shadow(0 18px 24px #0008)}
+
+/* a program ablaka */
+.stage{margin-top:40px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:0 40px 80px -30px #000c}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;overflow-x:auto;scrollbar-width:thin}
+.tabs button{flex:none;font:600 .92rem Figtree,sans-serif;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px 11px;border-radius:8px 8px 0 0;cursor:pointer}
+.tabs button:hover{color:var(--text);background:#ffffff0a}
+.tabs button[aria-pressed=true]{color:var(--text);background:#ffffff10;border-bottom-color:var(--teal)}
+.screen{display:block;background:#0a0f1c}
+.screen img{width:100%;aspect-ratio:1600/940}
+
+/* funkciók: krém, mint a papír téma */
+.features{background:var(--cream);color:var(--ink);padding-block:clamp(64px,9vw,120px)}
+.features ::selection{background:var(--ink);color:var(--cream)}
+.features a{color:#0b6b60}
+.features dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin:40px 0 0}
+.features dl div{border-top:1px solid var(--cream-line);padding-block:22px}
+.features dt{font:700 1.3rem var(--display);letter-spacing:-.01em}
+.features dd{margin:6px 0 0;color:var(--ink-soft);max-width:48ch}
+.light{margin-top:48px}
+.light img{width:100%;border-radius:14px;box-shadow:0 30px 60px -30px #1c223399,0 0 0 1px var(--cream-line)}
+figcaption{margin-top:12px;font-size:.92rem;color:var(--ink-soft);text-align:center}
+
+/* összehasonlítás */
+.compare{padding-block:clamp(64px,9vw,120px)}
+.compare>p{color:var(--soft);max-width:60ch;margin-top:16px}
+.compare .stage{margin-top:32px}
+.wipe{--pos:50%;position:relative;aspect-ratio:1920/1020;overflow:hidden}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.wipe .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.wipe .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--amber);pointer-events:none}
+.wipe .bar svg{position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--amber);fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;padding:10px}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.wipe:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:-3px}
+.names{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;font-weight:700;flex-wrap:wrap}
+.names a{font-weight:400;font-size:.9rem;margin-left:8px}
+
+/* telepítés */
+.install{border-top:1px solid var(--line);padding-block:clamp(64px,9vw,110px)}
+.install dl{margin:36px 0 0}
+.install dl div{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:8px 32px;padding-block:20px;border-top:1px solid var(--line)}
+.install dt{font:700 1.2rem var(--display)}
+.install dd{margin:0;color:var(--soft)}
+code{font:.92em ui-monospace,Consolas,monospace;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 7px;overflow-wrap:anywhere}
+.install>p{margin-top:24px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:.95rem}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .intro{grid-template-columns:1fr}
+  .owl{order:-1;width:150px;margin-bottom:0}
+  .features dl,.install dl div{grid-template-columns:1fr}
+  .btn{width:100%;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <img src="kepek/logo.png" alt="Q-VIK UML logó" width="128" height="128">
-  <h1>Q-VIK UML</h1>
-  <p class="lead">UML szerkesztő Windowsra és Linuxra a Szoftvertechnológia és -technikák tárgy öt diagramtípusához.</p>
-  <div class="buttons">
-    <a class="btn" id="win" href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest"><b>Windows telepítő</b><span>setup.exe</span></a>
-    <a class="btn" id="deb" href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest"><b>Linux (Debian, Ubuntu, Mint)</b><span>.deb csomag</span></a>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="kepek/logo.png" alt="" width="40" height="40">Q-VIK UML</a>
+    <nav aria-label="Az oldal részei">
+      <a href="#funkciok">Mit tud?</a>
+      <a href="#osszehasonlitas">Összehasonlítás</a>
+      <a href="#telepites">Telepítés</a>
+      <a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Öt UML-diagram, egy közös modellben.</h1>
+        <p class="lead">A Q-VIK UML szerkesztő Windowsra és Linuxra, a Szoftvertechnológia <span style="white-space:nowrap">és -technikák</span> tárgy öt diagramtípusához.</p>
+        <div class="buttons">
+          <a class="btn mine" id="win" href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            <div><b>Windows telepítő</b><span>setup.exe</span></div>
+          </a>
+          <a class="btn" id="deb" href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            <div><b>Linux (Debian, Ubuntu, Mint)</b><span>.deb csomag</span></div>
+          </a>
+        </div>
+        <p class="all"><a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest">Minden letöltés (hordozható változatok is)</a></p>
+      </div>
+      <img class="owl" src="kepek/logo.png" alt="A Q-VIK UML kuvikja" width="300" height="300">
+    </div>
+
+    <div class="stage">
+      <div class="tabs" role="group" aria-label="Diagramtípus">
+        <button type="button" aria-pressed="true" data-img="osztaly">Osztály</button>
+        <button type="button" aria-pressed="false" data-img="hasznalati-eset">Használati eset</button>
+        <button type="button" aria-pressed="false" data-img="allapotgep">Állapotgép</button>
+        <button type="button" aria-pressed="false" data-img="aktivitas">Aktivitás</button>
+        <button type="button" aria-pressed="false" data-img="szekvencia">Szekvencia</button>
+      </div>
+      <a class="screen" id="shot-link" href="kepek/osztaly.png"><img id="shot" src="kepek/osztaly.png" alt="Osztálydiagram a Q-VIK UML-ben" width="1600" height="940"></a>
+    </div>
+  </main>
+</div>
+
+<section class="features" id="funkciok">
+  <div class="wrap">
+    <h2>Mit tud?</h2>
+    <dl>
+      <div><dt>Szabályellenőrzés</dt><dd>UML-szabályok ellenőrzése rajzolás közben és a teljes modellre, a hibák mellett a súgó vonatkozó része.</dd></div>
+      <div><dt>Rendezett diagramok</dt><dd>Igazítás, elosztás, derékszögű vonalak, automatikus elrendezés.</dd></div>
+      <div><dt>Eligazodás a modellben</dt><dd>Modellböngésző kereséssel, diagramfülek, minitérkép.</dd></div>
+      <div><dt>Három téma</dt><dd>Világos, sötét és papír téma.</dd></div>
+      <div><dt>Nem vész el a munka</dt><dd>Automatikus mentés és helyreállítás.</dd></div>
+      <div><dt>Export és import</dt><dd>Export SVG, PNG, Modelio XMI és Mermaid formátumba; XMI és Mermaid import.</dd></div>
+      <div><dt>Súgó magyarul és angolul</dt><dd>Beépített súgó (F1), és egy kuvik, aki tippeket ad.</dd></div>
+      <div><dt>Öt diagramtípus</dt><dd>Osztály, használati eset, állapotgép, aktivitás és szekvencia, egy közös modellben.</dd></div>
+    </dl>
+    <figure class="light" style="margin-inline:0">
+      <img src="kepek/osztaly-vilagos.png" alt="Osztálydiagram világos témában" width="1600" height="940" loading="lazy">
+      <figcaption>Ugyanaz az osztálydiagram világos témában</figcaption>
+    </figure>
   </div>
-  <p id="version" class="lead" style="font-size:.9rem;margin-top:16px"><a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest">Minden letöltés (hordozható változatok is)</a></p>
-</header>
+</section>
 
-<h2>Öt diagramtípus egy modellben</h2>
-<img class="shot" src="kepek/osztaly.png" alt="Osztálydiagram">
-<div class="grid" style="margin-top:20px">
-  <figure><img class="shot" src="kepek/hasznalati-eset.png" alt="Használati eset diagram" loading="lazy"><figcaption>Használati eset diagram</figcaption></figure>
-  <figure><img class="shot" src="kepek/allapotgep.png" alt="Állapotgép diagram" loading="lazy"><figcaption>Állapotgép diagram</figcaption></figure>
-  <figure><img class="shot" src="kepek/aktivitas.png" alt="Aktivitásdiagram" loading="lazy"><figcaption>Aktivitásdiagram</figcaption></figure>
-  <figure><img class="shot" src="kepek/szekvencia.png" alt="Szekvenciadiagram" loading="lazy"><figcaption>Szekvenciadiagram</figcaption></figure>
-</div>
+<section class="compare wrap" id="osszehasonlitas">
+  <h2>Modelio 5.4 és Q-VIK UML</h2>
+  <p>Ugyanaz az öt diagram a két programban. Húzd a csúszkát, vagy nyisd meg a képeket teljes méretben.</p>
+  <div class="stage">
+    <div class="tabs" role="group" aria-label="Összehasonlított diagram">
+      <button type="button" aria-pressed="true" data-cmp="osztaly">Osztály</button>
+      <button type="button" aria-pressed="false" data-cmp="hasznalati-eset">Használati eset</button>
+      <button type="button" aria-pressed="false" data-cmp="allapotgep">Állapotgép</button>
+      <button type="button" aria-pressed="false" data-cmp="aktivitas">Aktivitás</button>
+      <button type="button" aria-pressed="false" data-cmp="szekvencia">Szekvencia</button>
+    </div>
+    <div class="wipe" id="wipe">
+      <img class="after" id="cmp-qvik" src="osszehasonlitas/osztaly-qvik.png" alt="Osztálydiagram a Q-VIK UML-ben" loading="lazy">
+      <img class="before" id="cmp-modelio" src="osszehasonlitas/osztaly-modelio.png" alt="Osztálydiagram a Modelio 5.4-ben" loading="lazy">
+      <div class="bar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l-6 7 6 7M16 5l6 7-6 7"/></svg></div>
+      <input type="range" id="pos" min="0" max="100" value="50" aria-label="Elválasztó helye: balra Modelio, jobbra Q-VIK UML">
+    </div>
+    <div class="names">
+      <div>Modelio 5.4 <a id="full-modelio" href="osszehasonlitas/osztaly-modelio.png">teljes méret</a></div>
+      <div>Q-VIK UML <a id="full-qvik" href="osszehasonlitas/osztaly-qvik.png">teljes méret</a></div>
+    </div>
+  </div>
+</section>
 
-<h2>Mit tud?</h2>
-<ul>
-  <li>UML-szabályok ellenőrzése rajzolás közben és a teljes modellre, a hibák mellett a súgó vonatkozó része.</li>
-  <li>Igazítás, elosztás, derékszögű vonalak, automatikus elrendezés.</li>
-  <li>Modellböngésző kereséssel, diagramfülek, minitérkép.</li>
-  <li>Világos, sötét és papír téma.</li>
-  <li>Automatikus mentés és helyreállítás.</li>
-  <li>Export SVG, PNG, Modelio XMI és Mermaid formátumba; XMI és Mermaid import.</li>
-  <li>Beépített súgó magyarul és angolul (F1), és egy kuvik, aki tippeket ad.</li>
-</ul>
-<img class="shot" src="kepek/osztaly-vilagos.png" alt="Osztálydiagram világos témában" loading="lazy">
+<section class="install" id="telepites">
+  <div class="wrap">
+    <h2>Telepítés</h2>
+    <dl>
+      <div><dt>Windows</dt><dd>Futtasd a telepítőt. „Ismeretlen kiadó” figyelmeztetésnél: További információ → Futtatás mindenképpen.</dd></div>
+      <div><dt>Debian, Ubuntu, Mint</dt><dd><code>sudo apt install ./qvik-uml_…_amd64.deb</code></dd></div>
+      <div><dt>Más Linux</dt><dd>Csomagold ki a <code>.tar.gz</code> fájlt, és indítsd a <code>./QVikUml</code> programot.</dd></div>
+    </dl>
+    <p>.NET-et nem kell külön telepíteni. A program indításkor jelzi, ha új verzió jelent meg.</p>
+  </div>
+</section>
 
-<h2>Összehasonlítás: Modelio 5.4 és Q-VIK UML</h2>
-<p>Ugyanaz az öt diagram a két programban. A képre kattintva teljes méretben látható.</p>
-<h3>Osztálydiagram</h3>
-<div class="grid">
-  <figure><a href="osszehasonlitas/osztaly-modelio.png"><img class="shot" src="osszehasonlitas/osztaly-modelio.png" alt="Osztálydiagram: Modelio 5.4" loading="lazy"></a><figcaption>Modelio 5.4</figcaption></figure>
-  <figure><a href="osszehasonlitas/osztaly-qvik.png"><img class="shot" src="osszehasonlitas/osztaly-qvik.png" alt="Osztálydiagram: Q-VIK UML" loading="lazy"></a><figcaption>Q-VIK UML</figcaption></figure>
-</div>
-<h3>Használati eset diagram</h3>
-<div class="grid">
-  <figure><a href="osszehasonlitas/hasznalati-eset-modelio.png"><img class="shot" src="osszehasonlitas/hasznalati-eset-modelio.png" alt="Használati eset diagram: Modelio 5.4" loading="lazy"></a><figcaption>Modelio 5.4</figcaption></figure>
-  <figure><a href="osszehasonlitas/hasznalati-eset-qvik.png"><img class="shot" src="osszehasonlitas/hasznalati-eset-qvik.png" alt="Használati eset diagram: Q-VIK UML" loading="lazy"></a><figcaption>Q-VIK UML</figcaption></figure>
-</div>
-<h3>Állapotgép diagram</h3>
-<div class="grid">
-  <figure><a href="osszehasonlitas/allapotgep-modelio.png"><img class="shot" src="osszehasonlitas/allapotgep-modelio.png" alt="Állapotgép diagram: Modelio 5.4" loading="lazy"></a><figcaption>Modelio 5.4</figcaption></figure>
-  <figure><a href="osszehasonlitas/allapotgep-qvik.png"><img class="shot" src="osszehasonlitas/allapotgep-qvik.png" alt="Állapotgép diagram: Q-VIK UML" loading="lazy"></a><figcaption>Q-VIK UML</figcaption></figure>
-</div>
-<h3>Aktivitásdiagram</h3>
-<div class="grid">
-  <figure><a href="osszehasonlitas/aktivitas-modelio.png"><img class="shot" src="osszehasonlitas/aktivitas-modelio.png" alt="Aktivitásdiagram: Modelio 5.4" loading="lazy"></a><figcaption>Modelio 5.4</figcaption></figure>
-  <figure><a href="osszehasonlitas/aktivitas-qvik.png"><img class="shot" src="osszehasonlitas/aktivitas-qvik.png" alt="Aktivitásdiagram: Q-VIK UML" loading="lazy"></a><figcaption>Q-VIK UML</figcaption></figure>
-</div>
-<h3>Szekvenciadiagram</h3>
-<div class="grid">
-  <figure><a href="osszehasonlitas/szekvencia-modelio.png"><img class="shot" src="osszehasonlitas/szekvencia-modelio.png" alt="Szekvenciadiagram: Modelio 5.4" loading="lazy"></a><figcaption>Modelio 5.4</figcaption></figure>
-  <figure><a href="osszehasonlitas/szekvencia-qvik.png"><img class="shot" src="osszehasonlitas/szekvencia-qvik.png" alt="Szekvenciadiagram: Q-VIK UML" loading="lazy"></a><figcaption>Q-VIK UML</figcaption></figure>
-</div>
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/issues">Hibajelentés</a>
+    <a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases">Korábbi verziók</a>
+  </div>
+</footer>
 
-<h2>Telepítés</h2>
-<ul>
-  <li><b>Windows:</b> futtasd a telepítőt. „Ismeretlen kiadó” figyelmeztetésnél: További információ → Futtatás mindenképpen.</li>
-  <li><b>Debian, Ubuntu, Mint:</b> <code>sudo apt install ./qvik-uml_…_amd64.deb</code></li>
-  <li><b>Más Linux:</b> csomagold ki a <code>.tar.gz</code> fájlt, és indítsd a <code>./QVikUml</code> programot.</li>
-</ul>
-<p>.NET-et nem kell külön telepíteni. A program indításkor jelzi, ha új verzió jelent meg.</p>
-
-<footer><a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/issues">Hibajelentés</a> · <a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases">Korábbi verziók</a></footer>
-</main>
 <script>
-// A gombok közvetlenül a legfrissebb csomagra mutatnak; ha ez nem kérhető le, a kiadási oldalra.
 (function () {
-  var os = /Windows/.test(navigator.userAgent) ? "win" : /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? "deb" : null;
-  if (os) document.getElementById(os).classList.add("mine");
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Fülek: a nyitó képernyőkép és az összehasonlítás váltása.
+  function tabs(attr, show) {
+    var buttons = document.querySelectorAll("[data-" + attr + "]");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+        show(b.getAttribute("data-" + attr), b.textContent);
+      });
+    });
+  }
+  tabs("img", function (name, label) {
+    $("shot").src = $("shot-link").href = "kepek/" + name + ".png";
+    $("shot").alt = label + " diagram a Q-VIK UML-ben";
+  });
+  tabs("cmp", function (name, label) {
+    ["modelio", "qvik"].forEach(function (app) {
+      var src = "osszehasonlitas/" + name + "-" + app + ".png";
+      $("cmp-" + app).src = $("full-" + app).href = src;
+      $("cmp-" + app).alt = label + " diagram: " + (app === "qvik" ? "Q-VIK UML" : "Modelio 5.4");
+    });
+  });
+
+  // Csúszka; az első megjelenéskor egyszer meglendül, hogy látszódjon, hogy húzható.
+  var wipe = $("wipe"), pos = $("pos"), touched = false;
+  function set(v) { wipe.style.setProperty("--pos", v + "%"); }
+  pos.addEventListener("input", function () { touched = true; set(pos.value); });
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var seen = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      seen.disconnect();
+      var start = performance.now();
+      requestAnimationFrame(function step(now) {
+        var t = Math.min((now - start) / 1600, 1);
+        if (touched) return;
+        set(50 + Math.sin(t * Math.PI * 2) * 22 * (1 - t * .4));
+        if (t < 1) requestAnimationFrame(step); else set(50);
+      });
+    }, { threshold: .6 });
+    seen.observe(wipe);
+  }
+
+  // A gombok közvetlenül a legfrissebb csomagra mutatnak; ha ez nem kérhető le, a kiadási oldalra.
+  var linux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+  if (linux) { $("win").classList.remove("mine"); $("deb").classList.add("mine"); }
   fetch("https://api.github.com/repos/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (release) {
       [["win", /-setup\.exe$/], ["deb", /\.deb$/]].forEach(function (p) {
         var asset = release.assets.find(function (a) { return p[1].test(a.name); });
         if (!asset) return;
-        var button = document.getElementById(p[0]);
-        button.href = asset.browser_download_url;
-        button.querySelector("span").textContent = release.tag_name + " · " + Math.round(asset.size / 1048576) + " MB";
+        $(p[0]).href = asset.browser_download_url;
+        $(p[0]).querySelector("span").textContent = release.tag_name + " · " + Math.round(asset.size / 1048576) + " MB";
       });
     })
     .catch(function () {});
