@@ -4,6 +4,8 @@
 
 <p align="center">UML szerkesztő Windowsra és Linuxra a Szoftvertechnológia és -technikák tárgy öt diagramtípusához.</p>
 
+<h3 align="center"><a href="https://v1ncev1nce.github.io/Q-VIK-UML-releases/">🦉 Letöltőoldal: képek, összehasonlítás és letöltés</a></h3>
+
 <p align="center"><a href="https://github.com/V1NCEV1NCE/Q-VIK-UML-releases/releases/latest"><b>⬇ Legfrissebb verzió letöltése</b></a></p>
 
 ![Osztálydiagram a Q-VIK UML-ben](docs/kepek/osztaly.png)
